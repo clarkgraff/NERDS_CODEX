@@ -225,6 +225,90 @@ Inspect the existing coastalPreferenceEnabled flag, effective bypass logic and r
 
 **Acceptance regressions:** Northern European harbours (retain observed successful improvements), Canary Islands, Cape Verde and Eastern Caribbean/Season Two. Include: an exact near-shore point supported as connected water; a truly inland point; an explicit user-provided access location; and missing-data endpoints. Test 0 NM and nonzero SOFT COASTAL SEPARATION. Verify real route geometry, no silent waypoint movement, accurate unresolved gaps and no hardcoded regional fixes in the actual Beta v1.0.2 executable.
 
+## 10B. AUTOMATIC MULTI-PASS ROUTING RECOVERY — HIERARCHICAL LONG-TO-SHORT AND STATUS REPORTING
+
+**Approved additional Batch 007 requirement, 28 November 2026.** User testing found that NERDS could plot a long, connected Macapá → Santarém → Iquitos Amazon passage with three waypoints, yet adding more desired stops exposed repeated failures and disconnected inland or riverfront attachments. Longer already-proven waterway corridors must not be discarded merely because more intermediate waypoints were introduced. The new system shall automatically investigate alternate calculation scenarios on failure, preserve the user's ordered stopping sequence and expose **every real calculation PASS** in the RIGHT-HAND **INFORMATION / ERROR & STATUS** pane.
+
+### 10B.1 Governing principles
+
+1. **The user's waypoint sequence remains authoritative.** "Permutation" refers to the order and span of route-solving attempts, subdivision, alternate attached source networks, start directions and candidate approaches; **NOT** rearranging or skipping the user's intended stops.
+2. A successful A → Z geographic corridor is useful **backbone evidence**, but **does not** imply that intervening user waypoints B, C or D are visited. Such a backbone must not be presented as a complete expedition route until each required waypoint is actually included through a validated connection or explicitly reported as unresolved.
+3. Distinguish four things: (a) supported backbone/corridor; (b) connected intermediate waterway leg; (c) unsupported waypoint access/transfer; (d) missing or disconnected source geography. Report them separately.
+4. Never invent an endpoint connection, cross mapped land, move a user waypoint, manufacture waypoint-specific geometry or count an unverified connector as completed navigable passage.
+5. Preserve verified legs, source provenance, existing user project data, prior geography packages and successful earlier route solutions. Recalculation must not destroy the last known valid passage because one newly inserted stop fails.
+
+### 10B.2 Progressive solving passes and fallback order
+
+**PASS 1 — ESTABLISH A CONNECTED BACKBONE**
+
+- Attempt a geographically valid waterway passage between the first and last applicable points in the ordered route, or use an already verified long-span corridor from the current project or prior three-waypoint solution when its source/version/coordinates still match.
+- When that full-span calculation fails, try successively shorter **contiguous waypoint spans**, beginning with the widest useful spans, retaining verified sections and dividing unresolved areas.
+- Preserve route and access evidence, route geometry, dataset IDs, source resolution, time and distance metadata.
+- Do not treat a backbone that bypasses intermediate mandatory stops as an accepted complete itinerary.
+
+**PASS 2 — INSERT INTERMEDIATE WAYPOINTS**
+
+- Progressively introduce stops into the verified backbone, preferentially splitting the longest remaining unresolved corridor, based on along-route geographic distance when a connected corridor exists.
+- For a proposed A → B → Z split, validate BOTH A → B and B → Z, and their join at the selected waypoint B; do not accept one leg while silently breaking the other.
+- Reuse the verified backbone and previously calculated unchanged sublegs where possible. Only re-evaluate the affected section when a new waypoint is added or edited.
+- Preserve the original requested stop order and report which stops are connected, pending or unresolved.
+
+**PASS 3 — REFINE INDIVIDUAL CONNECTIONS**
+
+- For failing sublegs and stop attachments, investigate all available prepared high-resolution water-area, island-exclusion, channel, river, harbour and ferry-derived evidence appropriate to that area.
+- Try supported alternate source-network connections and nearby geographically evidenced maritime arrival/attachment candidates, while preserving the original waypoint coordinates.
+- Test incoming and outgoing approaches to a shared intermediate waypoint together; if they produce different water-network attachments, find a geographically validated transition or mark it unresolved.
+- Where feasible, use the focused ROI acquisition/preparation workflow without repeated downloads or source reprocessing.
+
+**PASS 4 — ALTERNATIVE RECOVERY SCENARIOS**
+
+- If previous passes fail, retry bounded alternative solving orders: reverse the graph search orientation where applicable; split at different contiguous intermediate anchors; explore alternate verified source-network attachments, corridor combinations and geographic resolutions; and use smaller contiguous subsections as required.
+- Reuse all verified route sections across attempts; identify which alternative was attempted, why it was chosen and its result.
+- Avoid combinatorial explosion: use deterministic priorities, per-region/source budgets, cancellation, duplicate-work suppression, caching and explicit time/resource limits. Do not enumerate every waypoint-order permutation.
+- If supported connectivity cannot be established, retain valid backbone/sublegs and show precise unresolved access/leg/transfer reasons. Do not silently skip requested stops.
+
+The four PASS labels describe logical stages; implementations may run bounded sub-passes or revisit a failed stage. Display real executed attempts rather than pretending every stage necessarily ran or succeeded.
+
+### 10B.3 Verification and route-state acceptance
+
+1. **FULLY CONNECTED** requires each required waypoint and each joining leg to be geographically supported and any required transfers resolved as appropriate for the selected transport mode. The mere presence of calculated route lines is insufficient.
+2. **PARTIALLY RESOLVED** means a verified backbone or one or more leg sections exist but mandatory stops, endpoint attachments, sublegs or transitions remain unsupported. Display the count and locations of outstanding problems.
+3. **UNRESOLVED** means required route connectivity cannot be established with available evidence. Preserve previously proven sections and route-calculation diagnostics.
+4. Distinguish computed legs from unresolved endpoint connectors in route totals. Never claim "all stops reached" solely because all long-span legs returned geometry.
+5. Route engine results must maintain consistent source/version/coordinate caches and invalidate only affected legs when project geometry, waypoint order, settings or regional data changes.
+
+### 10B.4 LIVE PASS REPORTING — RIGHT-HAND INFORMATION / ERROR & STATUS PANE
+
+**Every actual routing PASS must be user-visible as it happens.** Report from real routing-engine events and progress callbacks, not hardcoded status animations or fabricated percentages.
+
+For each PASS and each attempted sub-pass, show:
+
+- PASS number and descriptive title; actual state: QUEUED, RUNNING/INSPECTING, RETRYING, CONNECTED, PARTIALLY RESOLVED, UNRESOLVED, FAILED, CANCELLED or NOT REQUIRED.
+- Start time, elapsed time (and completion time when finished), with correct handling of cancellation and restart.
+- Actual waypoint IDs/names and FROM → TO span; any alternative subdivision or reverse search direction.
+- Current source-network, grid, prepared geography, geographic ROI and resolution used, when applicable.
+- Actual distance and duration only when defensibly calculated; number of legs/stops resolved; remaining incomplete attachments and transfers.
+- Available data found, geographic preparation/acquisition steps, network-attachment attempts, cache hits and diagnostic reasons for failures.
+- Concrete outcome and **next operation** the engine chose, including why a recovery scenario was triggered.
+- Overall progress expressed as truthful completed/remaining work and states; percent only if calculated from a defensible bounded denominator. Do not claim a predictable percentage when the total number of attempts can grow through subdivision.
+
+The RIGHT-HAND INFORMATION / ERROR & STATUS pane must provide an overall progress indicator, independently expandable event records for each pass, a scrollable history, an operational **CANCEL CALCULATION** control and **RETRY FAILED PASS** where supported. Cancellation must propagate to workers, ROI operations and routing jobs safely, preserve valid calculations and emit a true CANCELLED event. Retrying must target an actual failed stage and respect current source revisions. Maintain log export and clear errors, as already required.
+
+If a connected three-waypoint baseline exists and adding new stops fails, the user must be able to see which original corridor was retained, each attempted insertion, which attachment or network prevented completion, and which alternative solution was tried next.
+
+### 10B.5 Mandatory regression and executable evidence
+
+1. Begin with the observed **Macapá → Santarém → Iquitos** three-point baseline. Preserve its valid main-Amazon waterway geometry. Confirm how city-centre versus riverfront waypoint positions affect independently reported arrivals and land transfers.
+2. Add the desired intermediate stops progressively from the user's expanded Amazon itinerary, including relevant cases around Benjamin Constant, Fonte Boa, Tefé, Coari, Parintins, Santarém, Fordlândia, Gurupá and Breves, only where these waypoints actually occur in the tested project. Keep the intended order and exact coordinates.
+3. Demonstrate longest-useful-span discovery, shorter contiguous fallback, waypoint insertion, a failed attachment, geographically supported alternate attempts, preserved previous valid legs and truthful partial-route reporting.
+4. Verify that a shared riverfront waypoint is resolved consistently by its incoming/outgoing legs; use **Santarém** and **Macapá** as specific endpoint-attachment regressions.
+5. Test both no-extra-data OFFLINE recovery and an authorised ONLINE source acquisition path where available. Confirm cancellation, retry and no uncontrolled repeated source work.
+6. Capture an actual executable session showing **live PASS 1, PASS 2, PASS 3 and PASS 4 events when those passes are executed** in the independent right-hand STATUS pane, with timestamps, examined sources, validated results, diagnosed failures and real next actions.
+7. Confirm no route is marked fully connected when desired intermediate stops are bypassed, access transfers remain unverified or a source-network transition is missing.
+8. Run the existing Baltic, island, Caribbean and European routing regression cases to confirm the multi-pass strategy introduces no new geographic inaccuracies.
+
+**IMPLEMENTATION PRIORITY:** Integrate with the existing incremental leg scheduler, geographic refinement, source-network and evidence systems wherever practical. Do not replace proven calculations or rewrite the route engine unnecessarily. A complete v1.0.2 report must distinguish implemented/verified multi-pass functionality from work still outstanding.
+
 ## 11. MARINE CHARTS — RETAINED REQUIRED DISPLAY
 
 The independent MARINE CHARTS ON/OFF layer must work and default OFF. Display real georeferenced chart features where coverage exists, including depth contours, soundings, navigation aids, waterways/shorelines, coverage boundaries, source and edition/attribution; preserve pan/zoom/map modes and offline use from authorised local assets. Inventory local NOAA ENC and other legally available chart data. Parsing imported charts without rendering them does not satisfy acceptance.
