@@ -78,7 +78,7 @@ The existing right control group shall be divided into independent functional pa
 1. **ROUTE PLOT** — Mode, start/destination and route setup.
 2. **VOYAGE SCHEDULING** — Departure date/time, time zones and daylight-saving settings.
 3. **MISSION OBJECTIVE** — Route optimisation objective.
-4. **VESSEL PREFERENCES** — Vessel speed, route/costal preferences, applicable service settings.
+4. **VESSEL PREFERENCES** — Vessel speed, route/coastal preferences, applicable service settings.
 5. **ROUTE REFINEMENT** — Plot/refine route, missing coverage recovery and ROI acquisition.
 6. **ROUTE ANALYSIS** — Leg analysis, alternatives, cache/source inspection and other relevant analytical controls.
 7. **INFORMATION / ERROR & STATUS** — Event log, investigations, progress and errors.
