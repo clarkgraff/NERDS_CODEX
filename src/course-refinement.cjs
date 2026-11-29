@@ -58,7 +58,7 @@ function refine(s,coarse,options={}){
    // Keep a supported coarse leg when source topology requires a large detour.
    if(old.status==='CALCULATED'&&length(detailed.points)>old.distanceNM*1.5+1)throw Error('Mapped path exceeds refinement detour guard (1.5 x coarse NM + 1 NM); original course retained');
    note.status='REFINED';note.reason='Connected mapped source geometry replaces coarse or unresolved geometry';note.beforeNM=old.distanceNM;note.afterNM=length(detailed.points);note.beforeVertices=old.points.length;note.afterVertices=detailed.points.length;
-   return {...old,...detailed,status:'CALCULATED',geographicStatus:'CALCULATED',reason:null,distanceNM:note.afterNM,provisionalDistanceNM:0,reused:false,transitionBefore:null};
+   return {...old,...detailed,marineEvidence:require('./marine-evidence.cjs').assess(detailed.points,s.vessel,{chartPackages:options.chartPackages}),status:'CALCULATED',geographicStatus:'CALCULATED',reason:null,distanceNM:note.afterNM,provisionalDistanceNM:0,reused:false,transitionBefore:null};
   }catch(error){note.status=old.status==='UNRESOLVED'?'UNRESOLVED':'UNCHANGED';note.reason=error.message;return old;}
  });
  // Roll back a replacement that breaks an already successful shared attachment.
@@ -70,7 +70,7 @@ function refine(s,coarse,options={}){
  }
  for(const leg of r.legs)leg.transitionBefore=null;
  for(let i=1;i<r.legs.length;i++){const a=r.legs[i-1],b=r.legs[i];if(a.accesses&&b.accesses&&!near(a.accesses[1],b.accesses[0]))b.transitionBefore={status:'UNRESOLVED',waypointId:b.fromId,from:a.accesses[1],to:b.accesses[0],reason:'Detailed/coarse attachment transfer is unresolved'};}
- for(const l of r.legs)l.suitability=require('./suitability.cjs').assessSuitability([s.waypoints.find(w=>w.id===l.fromId),s.waypoints.find(w=>w.id===l.waypointId)],s.vessel,options.vesselSuitability,l.transport,l.evidence.sourceAccessEvidence);
+ for(const l of r.legs){if(l.transport==='BY-SEA')l.ferryEvidence=require('./ferry-evidence.cjs').assess(options.ferryPackage,l.evidence.anchors,s.vessel.referenceKnots);if(l.transport==='BY-SEA')l.marineEvidence=require('./marine-evidence.cjs').assess(l.points,s.vessel,{chartPackages:options.chartPackages});l.suitability=require('./suitability.cjs').assessSuitability([s.waypoints.find(w=>w.id===l.fromId),s.waypoints.find(w=>w.id===l.waypointId)],s.vessel,options.vesselSuitability,l.transport,l.evidence.sourceAccessEvidence);}
  Object.assign(r,require('./passage.cjs').timeResult(s,r.legs));
  r.connectors=r.legs.flatMap(l=>l.accesses?l.accesses.map((access,j)=>({id:l.id+':'+j,waypointId:j?l.waypointId:l.fromId,anchor:l.evidence.anchors[j],access,distanceNM:distanceNM(l.evidence.anchors[j],access),includedInPassage:false,status:distanceNM(l.evidence.anchors[j],access)>.001?'PROVISIONAL_TRANSFER':'COINCIDENT',transport:'UNSPECIFIED_TRANSFER',durationHours:null})):[]);
  const count=r.refinement.legs.filter(l=>l.status==='REFINED').length;r.refinement.status=count?'PARTIALLY_REFINED':'NO_SUPPORTED_IMPROVEMENT';r.refinement.refinedLegs=count;

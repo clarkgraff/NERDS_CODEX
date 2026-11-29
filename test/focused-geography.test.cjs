@@ -1,0 +1,2 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),{validatePoints}=require('../src/focused-geography.cjs');
+test('focused geography rejects invalid requests and preserves source coordinates',()=>{for(const points of [null,[],[null,null],[{lat:91,lon:0},{lat:0,lon:0}],[{lat:'1',lon:0},{lat:0,lon:0}]])a.throws(()=>validatePoints(points));const points=[{lat:55.1,lon:14.7,id:'operator'},{lat:56,lon:15}];a.deepEqual(validatePoints(points),[{lat:55.1,lon:14.7},{lat:56,lon:15}]);a.equal(points[0].id,'operator');});

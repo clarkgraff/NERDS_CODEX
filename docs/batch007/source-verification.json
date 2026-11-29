@@ -1,0 +1,310 @@
+[
+  {
+    "file": "src\\adaptive-geography-worker.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\adaptive-geography.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\chart-clearance.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\core.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\course-geometry.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\course-model.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\course-refinement.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\discovery-cache.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\display-tiles.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\exports.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\ferry-evidence.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\focused-geography.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\gazetteer.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\geographic-coverage.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\geographic-data.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\geographic-preparation.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\geographic-providers.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\geographic-route.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\harbour-access-evidence.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\hydrographic-assessment.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\hydrographic-package.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\incremental-routing.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\incremental-worker.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\layers.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\location-records.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\lookup-worker.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\main.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\marine-diagnostics.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\marine-evidence.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\navigation.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\passage.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\precision-locations.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\preload.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\project-directory.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\projects.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\public\\app.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\beta102.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\corrective.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\cronkite-discovery.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\cronkite-ui.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\custom-course.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\detailed-map.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\display-policy.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\ferry-overlay.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\focused-geography.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\hydrography-ui.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\incremental-routing.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\index.html",
+    "match": true
+  },
+  {
+    "file": "src\\public\\integration.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\local-cartography.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\local-display.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\local-map.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\location-records.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\navigation-constraints.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\release043.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\release044.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\release045.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\release047.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\search-policy.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\style.css",
+    "match": true
+  },
+  {
+    "file": "src\\public\\test-build.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\tile-fallback.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\time.js",
+    "match": true
+  },
+  {
+    "file": "src\\public\\workspaces.js",
+    "match": true
+  },
+  {
+    "file": "src\\road-service.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\route-accounting.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\route-integrity.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\route-worker.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\startup.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\suitability.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\user-path.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\vessel.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\water-area-route.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\water-route.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\water-surface-display.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\waterway-network.cjs",
+    "match": true
+  },
+  {
+    "file": "src\\world-discovery.cjs",
+    "match": true
+  }
+]

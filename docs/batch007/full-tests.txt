@@ -1,0 +1,192 @@
+
+> nerds@1.0.2 test
+> node --test test/*.test.cjs
+
+✔ adaptive detail responds to source complexity and cell budgets, not viewport zoom (0.8229ms)
+✔ expansion wraps date line, respects poles and retains bounded rounds and cache reuse (938.9004ms)
+✔ provider denial, limits and cancellation stay unresolved without repeated requests (51.4046ms)
+✔ Natural Earth ferry features are separate from physical roads, including misclassified Road records (429.6706ms)
+✔ search ranks visible real features and transport preference without changing records (0.8334ms)
+✔ Bezier insertion preserves both halves of the curve and persistence (3.2737ms)
+✔ CTRL tangent editing preserves opposite handle while ordinary smooth editing aligns it (0.3071ms)
+✔ End segment insertion preserves endpoint tangent and operator coordinates (0.2989ms)
+✔ Mapped Oresund passage is northbound, reversible, retains coarse evidence and exact manual water endpoints (24416.8381ms)
+✔ Named reference coordinates survive operator relocation without moving operator pin (1.3831ms)
+✔ Selected-grid water coordinates are never shifted to satisfy coarse global cells (114.477ms)
+✔ Dense offshore waypoints preserve exact endpoints and order through calculated legs (13770.013ms)
+✔ Bathymetry preserves unknown coverage and cannot certify clearance (24.5051ms)
+✔ Local GEBCO source is hash verified and actually sampled (0.8644ms)
+✔ Endpoint diagnostics retain operator coordinate and actual geometry gap (5.9341ms)
+✔ Chart depths and bridge clearances retain distinct requirements and source evidence (0.9641ms)
+✔ Adequate chart-reference values never certify operational clearance; soundings stay point evidence (0.3406ms)
+✔ Missing dimensions, missing attributes and feet conversions remain explicit (0.2071ms)
+{"preparationMs":1169.8652,"rssBytes":1186578432}
+✔ bundled runtime classifies directed coastal faces and keeps land excluded (13593.4223ms)
+✔ island interior remains land; incomplete and conflicting coastlines remain unresolved (1042.5499ms)
+✔ explicit estuary water connects to coastal sea without erasing surrounding land (10758.0349ms)
+{"bidirectionalRouteMs":198.7199000000037,"rssBytes":1128747008}
+✔ adjacent prepared coastal tiles connect through verified overlap in both directions (8887.4696ms)
+✖ standalone executable works outside repository with no Python environment and matches reference masks (456.6955ms)
+✔ dateline coastal tiles preserve source continuity and WGS84 route reversal (14232.534ms)
+✔ high-latitude coastline classifies locally; pole vertices remain explicitly unresolved (621.7571ms)
+✔ offline lookup supports names and diacritics, rejects unknown cities (268.7167ms)
+✔ waypoints reject missing, nonfinite and out-of-range coordinates (12.4807ms)
+✔ database survives restart, empty itinerary stays empty, research references persist (82.5121ms)
+✔ invalid saves cannot overwrite the last good expedition (17.1823ms)
+✔ inference adapter only accepts local HTTP APIs (0.5548ms)
+✔ soft separation cannot exclude valid endpoints; open-ocean final course is a reversible geodesic (12898.3824ms)
+✔ population eligibility and screen exclusion are independent, unknowns stay unknown (1.9061ms)
+✔ coastal preference defaults OFF and persists independently of distance setting (79.5675ms)
+✔ normal startup is blank while preserving vessel, map preferences and explicit recovery (122.8829ms)
+✔ MSI machine context is established before related-product detection (1.2182ms)
+✔ custom Bezier geometry remains independent, crosses dateline correctly and rejects invalid coordinates (1.1215ms)
+✔ shared precision registry deduplicates projects and calculates linked shore-transfer WGS84 distance (6.964ms)
+✔ large corridor is bounded and resumes from remaining jobs after download limit (181.8095ms)
+✔ archived route legs survive waypoint insertion without fabricating connections (168.5392ms)
+✔ open water staircase becomes a direct geodesic without mutating source geometry (5.1131ms)
+✔ geodesic shortcuts cannot cross blocked cells or diagonal land corners (0.9636ms)
+✔ course simplification retains exact source-waterway bends (0.2821ms)
+✔ reversing a constrained raster path reverses the same simplified geometry (2.7038ms)
+✔ legacy projects migrate to an empty course plan and preserve independent itinerary identities (229.7078ms)
+✔ manual constraints survive SQLite restart and project roundtrip independently of itinerary edits (64.1379ms)
+✔ constraints cannot be confused with automatic points, and invalid input is rejected (0.5436ms)
+✔ Gironde coarse raster course refines to actual source bends with identical attachments (30907.6869ms)
+✔ source detours do not silently replace the supported original passage (111.0869ms)
+✔ valid coarse snapshots are retained exactly while departure edits recalculate timing (172.3417ms)
+✔ additive refinement dataset matches its manifest and source acquisition digests (953.911ms)
+✔ explicit mapped refinement resolves Bordeaux in both directions and retains original unresolved evidence (778.5942ms)
+✔ refinement preserves successful legs, gaps, constraints and nominal accounting (25239.234ms)
+✔ detailed acceptance rejects fabricated source edges and continental shortcuts (183.7417ms)
+✔ Discovery validation is atomic, strict and preserves original optional metadata (116.617ms)
+✔ Pending reorder, reject, duplicate receipts and persistence cannot mutate active routing (3.343ms)
+✔ Approval alone leaves routing untouched; only explicit promotion includes approved discoveries (3.8325ms)
+✔ Direct unapproved route injection is rejected by persistence and planner (9.9823ms)
+✔ approved discovery persists by stable identity, retains aliases and rejects invalid replacements (34.8552ms)
+✔ waypoint persistence retains discovery classification independently of planning role (72.7645ms)
+✔ display cache retains exact source bytes offline and rejects corruption (56.9046ms)
+✔ display downloads deduplicate, limit concurrency and reject exhausted budgets (53.8786ms)
+✔ display tile bounds and byte limits are enforced without adopting partial data (2.6058ms)
+✔ project roundtrip, source references, transactional invalid-open protection (110.5187ms)
+✔ vessel units, hull estimate, and known clearance exceedance (0.8013ms)
+✔ distance/time numerical checks and speed validation (2.1624ms)
+✔ coarse water route rounds Denmark instead of crossing land; grid nodes clear (118.6874ms)
+✔ exports escape text and KMZ contains complete doc.kml (2.7749ms)
+✔ Ferry candidates join exact shared nodes, preserve anchors and separate published ferry time (3.9145ms)
+✔ Ferry relation membership and coincident coordinates cannot fabricate shared-node connectivity (12.2118ms)
+✔ Ferry endpoint gaps stay explicit and unavailable packages do not substitute geometry (1.3307ms)
+✔ Whole-source-way alternative preserves endpoint gaps instead of connecting nearby isolated ferry nodes (1.0058ms)
+✔ WGS84 inverse distances match published GeographicLib reference vectors (4.1453ms)
+✔ geodesic sampling preserves endpoints and length across the dateline and near poles (1.8203ms)
+✔ arbitrary worldwide corridors cover dateline and polar requests with explicit budgets (4.2193ms)
+✔ cache reuse, restart, versions and rollback preserve source identity (128.5239ms)
+✔ bad responses, byte limits, offline misses and interrupted acquisition preserve previous cache (55.0489ms)
+✔ USER PATH revisions preserve intent and independent 6-knot geodesic coarse calculations (2.7074ms)
+✔ legacy projects acquire path identity; edits invalidate active course without deleting archived geometry (36.6025ms)
+✔ OSM provider rejects partial responses and non-world coordinates without inventing water polygons (3.0605ms)
+✖ arbitrary source acquisition, preparation, runtime routing, restart and rollback (2.5987ms)
+✔ independent geodesic validator checks actual boundary crossings near Black Sea coast (263.1363ms)
+✔ geographic acceptance rejects fabricated source edges, waypoint order, distance and ETA (23464.497ms)
+✔ Shared terminal node does not erase operator-to-terminal separation (3.0514ms)
+✔ Nearby and coincident terminal geometry without source identity never creates connectivity (1.5788ms)
+✔ Chart intersection detects between-endpoint features and respects polygon holes (1.2089ms)
+✔ Chart longitudes wrap across dateline; point evidence is only nearby (0.2351ms)
+✔ Missing chart package is explicit and never establishes clearance (7.4982ms)
+✔ Prepared chart integrity is checked before feature evidence is exposed (14.7715ms)
+✔ visible crossing segments include endpoints outside screen (1.8806ms)
+✔ viewport then FOCUS priorities preserve stable order and completed legs (112.1649ms)
+✔ one failure retains successful results, retry and saved state (11.4376ms)
+✔ moving waypoint invalidates exactly adjacent dependencies; stale patch rejected (5.2884ms)
+✔ running and pending cancellation, then retry (2.6235ms)
+✔ projection crossings across date line use projected geometry, not longitude bounds (1078.6654ms)
+✔ independent timeout continues later legs and keeps original error (34.6648ms)
+✔ display water surfaces use exactly routing-source checksums and preserve holes (729.681ms)
+✔ unverified connector geometry never enters completed expedition distance (3.0462ms)
+✔ installer upgrade script consolidates legacy family inside rollback boundary (1.4967ms)
+✔ dense spatial index retains all intersecting features and polygon holes (39.7394ms)
+✔ constraints default off and master preserves independent selections (1.9623ms)
+✔ episode role is explicit and survives cleaning without inferred queue roles (23.3819ms)
+✔ project copies verified, originals preserved, conflicts and errors explicit (95.31ms)
+✔ custom intent rejection preserves authoritative geometry and gives affected leg reason (31581.503ms)
+✔ v043 new defaults preserve explicit older project preferences (73.2943ms)
+✔ contacts and confirmed schedules survive waypoint deletion and clean roundtrip (4.0119ms)
+✔ original route recovery reference remains independent of current queue (2.1769ms)
+✔ worldwide indexed offline search, disambiguation and provenance roundtrip (1804.9112ms)
+✔ UTC, date line, daylight-saving gaps and repeated local hours (30.2597ms)
+✔ city anchors use connected Elbe and Kiel Canal source geometry without manual access (23658.5483ms)
+✔ mixed propulsion uses sum of segment times, with editable reference speed (2.4948ms)
+✔ air estimates use mode speed; road network absence is explicit (2.0191ms)
+✔ external layer contract rejects unlabeled forecasts and invalid coordinates (0.5954ms)
+✔ online fallback sends compliant requests, preserves source and caches responses (2.3995ms)
+✔ road result preserves full geometry, stable order and ellipsoidal accounting (68.1343ms)
+✔ external road service rejects non-local endpoints (0.8284ms)
+✔ Canada and independent cross-regional endpoints remain unavailable (72.2695ms)
+✔ Mapped land exclusion is checked when both endpoints are outside the detailed region (6.0235ms)
+✔ Endpoint gap invalidates route and alternative ETA but retains known marine subtotal (17.7918ms)
+✔ Coincident endpoints retain nominal timing and complete distance (1.6384ms)
+✔ Legacy complete result with missing endpoint evidence is not trusted (0.2403ms)
+✔ Reported access must agree with actual geometry (0.6054ms)
+✔ Hydrographic evidence binds geometry and reports unknown air clearance (26.8451ms)
+✔ mixed European/world itinerary retains shared water attachments and valid accounting both directions (23468.6856ms)
+✔ explicit access remains unchanged; shared selection never increases the guard (57.9688ms)
+✔ Stage 1 both access cells use the preselected grid; reported defects work in both directions (23766.0964ms)
+✔ Stage 1 appending a failing leg preserves successful geometry and reports unknown totals (4952.3412ms)
+✔ Stage 1 later legs continue after failures but receive no fabricated absolute ETA or export timestamp (8207.1738ms)
+✔ Stage 1 unresolved inland and road routes never become completed zero-distance journeys (428.0388ms)
+✔ Stage 1 defaults to BYPASS while preserving optional settings and diagnostic opt-in (373.0699ms)
+✔ Unknown transfers still prevent fabricated downstream ETAs (1.2412ms)
+✔ Stage 1 failed explicit access and bounded search are isolated (49.7731ms)
+✔ BETA suitability never changes connected geometry, distance, duration or ETA (23186.3656ms)
+✔ BYPASS and advisory ON cannot permit access on land or invent inland connectivity (489.7704ms)
+✔ missing detail reuses correct ancestor quadrant and preserves source identity (1.5027ms)
+✔ water-area topology excludes holes, diagonal corner cuts and disconnected components (7.2201ms)
+✔ adopted masks, exclusions, exact geometry and available acquisitions match SHA-256 provenance (326.3659ms)
+✔ real Alter water area resolves both directions without replacing coarse evidence or waypoint IDs (32301.1365ms)
+✔ partial itinerary preserves resolved water-area leg and suppresses unsupported downstream ETA (728.0122ms)
+✔ Lake Ontario interior geometry works without claiming the Toronto fixture or St Lawrence outlet (575.5387ms)
+✔ source-to-ocean transitions preserve portals and reject inconsistent or unsupported assemblies (722.0918ms)
+✔ source waterway topology follows all vertices, both directions; nearby gaps remain disconnected (8.0692ms)
+✔ mapped Amazon and Elbe routes preserve source edges and bidirectional distance (28012.655ms)
+✔ St Lawrence Montreal to Quebec follows validated source geometry both directions (3841.3847ms)
+✔ all-feature discovery matches accented aliases and regional disambiguation without population eligibility (47.0345ms)
+✔ absent expanded index remains optional (1.1377ms)
+ℹ tests 145
+ℹ suites 0
+ℹ pass 143
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59300.1349
+
+✖ failing tests:
+
+test at test\coastal-runtime.test.cjs:23:1
+✖ standalone executable works outside repository with no Python environment and matches reference masks (456.6955ms)
+  AssertionError [ERR_ASSERTION]: Reference comparison needs configured development Python
+      at TestContext.<anonymous> (C:\DATA_DRIVE\GITHUB\NERDS_CODEX\test\coastal-runtime.test.cjs:30:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\geographic-integration.test.cjs:4:1
+✖ arbitrary source acquisition, preparation, runtime routing, restart and rollback (2.5987ms)
+  AssertionError [ERR_ASSERTION]: Set NERDS_PREPARATION_PYTHON to the development Python with Shapely
+      at TestContext.<anonymous> (C:\DATA_DRIVE\GITHUB\NERDS_CODEX\test\geographic-integration.test.cjs:5:4)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

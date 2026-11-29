@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "version": "1.0.2",
+  "checks": [
+    "right-side modular panes",
+    "four-column unresolved headings",
+    "red edit state",
+    "two named workspaces",
+    "order/collapse/height persistence",
+    "restart",
+    "waypoint isolation"
+  ],
+  "errors": []
+}

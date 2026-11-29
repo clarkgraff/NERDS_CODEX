@@ -124,5 +124,33 @@
     "features": 9560,
     "relations": 107,
     "holes": 130
+  },
+  {
+    "id": "ronne",
+    "bounds": [
+      14.66,
+      55.07,
+      14.75,
+      55.14
+    ],
+    "url": "assets/display/ronne.geojson",
+    "sha256": "600a8417be6f2af7a9958b2270e00250945f300cfed78158b5b44c49d910b46f",
+    "features": 18002,
+    "relations": 79,
+    "sourceSHA256": "3f0a8d7b2450925816880e64fed4f8759b02e6d38466edeae37c7f96f5d6bcfd"
+  },
+  {
+    "id": "karlskrona",
+    "bounds": [
+      15.54,
+      56.1,
+      15.69,
+      56.2
+    ],
+    "url": "assets/display/karlskrona.geojson",
+    "sha256": "052a3fcc9f3b4249c26e669dab4ec323dffdd5673f73da311fe3cf2a889c5343",
+    "features": 15306,
+    "relations": 133,
+    "sourceSHA256": "ee5537a983a75f3ba8f50231620bad51bcb2264168a76ca08328668676e73ba2"
   }
 ]

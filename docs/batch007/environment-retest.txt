@@ -1,0 +1,16 @@
+{"preparationMs":214.80579999999998,"rssBytes":1192275968}
+✔ bundled runtime classifies directed coastal faces and keeps land excluded (7957.3338ms)
+✔ island interior remains land; incomplete and conflicting coastlines remain unresolved (598.9414ms)
+✔ explicit estuary water connects to coastal sea without erasing surrounding land (9165.9978ms)
+{"bidirectionalRouteMs":235.81619999999748,"rssBytes":1131368448}
+✔ adjacent prepared coastal tiles connect through verified overlap in both directions (8671.7721ms)
+✔ standalone executable works outside repository with no Python environment and matches reference masks (1161.998ms)
+✔ arbitrary source acquisition, preparation, runtime routing, restart and rollback (17753.7588ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27778.1017

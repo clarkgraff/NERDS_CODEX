@@ -1,0 +1,42 @@
+NERDS Beta v1.0.2 — Partial test beta — 28 November 2026
+
+Canonical repository: C:\DATA_DRIVE\GITHUB\NERDS_CODEX
+Branch: codex/beta-v1.0.0
+Deliverable: work\batch007-revf\NERDS-1.0.2-x64.msi
+Executable: work\batch007-revf\win-unpacked\NERDS Beta.exe (entire folder required)
+MSI ProductVersion: 1.0.2.0; application version: 1.0.2
+SHA256: 6BB9408714D27DDDC09F594A433CE742885FFB435AFD68A9C592411C9EACD68D
+Bytes: 304883966
+UpgradeCode: 9156D92F-9DA5-530D-9BCD-D9DDAD09009B
+ProductCode: F503D98C-0FDC-4C83-8664-4E36FA00485A
+
+Implemented this increment:
+Detailed mapped-land rejection no longer bypassed by bounded search/recovery-disabled options.
+Bounded, debounced visible-leg geographic investigation, offline default, explicit online opt-in, cancellation on camera movement, diagnostic outcomes; does not move USER PATH or waypoints.
+Right-side modular control panes, collapse, resize, drag/keyboard reorder; named workspace save/load and restart persistence in separate application-data storage.
+Four-column waypoint headings with incoming distance/duration and stale UNRESOLVED state; active red USER PATH indication.
+Retained Batch006 ferry evidence, exact source terminals, Rønne/Karlskrona local OSM maps and routing-integrity/hydrographic safeguards.
+
+Validation:
+Initial full npm test: 143 PASS / 2 FAIL of 145. Both failures were missing NERDS_PREPARATION_PYTHON configuration.
+With existing work/hydrography-runtime/Scripts/python.exe: coastal-runtime and geographic-integration suites 6 PASS / 0 FAIL, including both original failures.
+Additional focused-geography coordinate-validation test: 1 PASS.
+Actual Rev F executable: launch, right-hand panes, four-column unresolved state, red edit state, two named workspace layouts, order/collapse/height persistence and restart, waypoint isolation PASS.
+Actual final executable Rønne/Karlskrona: zoom 14/17/19 roads, water, harbour infrastructure, exact package bounds, ferry source-terminal identity and explicit unresolved city gaps PASS; saved project/restart PASS.
+77 packaged source files byte-identical to working source.
+Windows Installer administrative extraction: exit 0. Executable extracted from MSI passed Rev F desktop/restart tests.
+In-place upgrade, fresh registered installation, uninstall and rollback were NOT executed. Existing installed application untouched. Stable MSI upgrade identity verified in actual MSI database and existing upgrade tests.
+All 21 protected operator project files match preserved size/SHA256 baseline.
+
+Incomplete / not acceptance-complete:
+Section10B hierarchical long-to-short multi-pass recovery and live PASS1–4 reporting NOT implemented. No claim of expanded operator Amazon itinerary reproduction.
+Section10A endpoint-first foundations retained, but Canary Islands/Cape Verde/Caribbean and all named operator endpoint cases NOT fully verified.
+Focused ROI currently investigates the affected leg using existing adaptive prepared-geography workflow with fixed safe budgets; not all source catalogues, progressive budget expansion or automatic supported route replacement integrated. End-to-end automatic ROI recovery/cancellation not yet fully exercised in executable.
+Workspace group widths, per-pane visibility controls, native application menu integration, import/export/delete/corrupt-recovery and full LIGHT palette acceptance remain incomplete or unverified. Reordering/collapse/height and two-layout restart were verified.
+Heading calculated-duration path and every mode/reorder/save scenario not exhaustively exercised; unverified access transfers remain excluded from confirmed passage totals.
+Marine charts have parsing/clearance evidence but no independent chart-rendering layer yet. Continuous depth/datum/tide/bridge-clearance certification remains unresolved.
+No new satellite imagery acquired; true offline satellite coverage remains limited/unverified. Separate font/label controls unfinished.
+Rønne city-to-ferry gap 0.359461 NM; Karlskrona 1.467194 NM. These are UNRESOLVED transfers, not certified navigable approaches. Exact mapped ferry terminal endpoints coincide but do not certify clearance.
+No global coverage claim, no new raw geographic downloads or Valhalla tile rebuilds.
+
+Historical directives preserved. Latest consolidated directive and Rev F added separately; no branch switch/reset/merge. Existing uncommitted historical records remain preserved.
