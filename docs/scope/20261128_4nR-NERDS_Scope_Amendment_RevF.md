@@ -226,6 +226,25 @@ Record these as geographic/regression investigation targets. Do not claim a spec
 6. Do not modify current user waypoints or USER PATH through discovery.
 7. CHEKOV/SURVEYOR geographic research may contribute source intelligence, without becoming a required runtime dependency.
 
+
+### F10.1 Direct coordinate-to-name discovery — approved clarification, 29 November 2026
+
+**Observed Beta v1.0.2 deficiency:** Right-click DISCOVER GEOGRAPHIC LOCATION shows WGS84 coordinates and an irrelevant CRONKITE placeholder; WORLDWIDE PLACE SEARCH and optional online **forward** search do not identify a geographic point simply because latitude/longitude were pasted into their place-name query field.
+
+**Authoritative requirement:** From the original clicked WGS84 point, NERDS shall provide offline-first **reverse geographic discovery** within DISCOVER GEOGRAPHIC LOCATION itself, without copying coordinates or requiring a separately configured AI assistant. It shall:
+
+1. Preserve exact clicked coordinates and distinguish them from any nearby candidate's coordinates or an administrative area centroid.
+2. Reuse the installed offline gazetteer, local geographic feature index and accessible geospatial boundary/source records to identify the most specific supportable locality and nearby named features; implement actual coordinate/proximity querying instead of reusing a textual name-search API as-is.
+3. Return available municipality, state/province, country, local district or neighbourhood, and relevant nearby roads, geographic features, landmarks, businesses, ports, wharves and waterways with measured distances and source attribution. Identify containing versus nearby versus unavailable evidence; do not invent exact matches.
+4. Provide a separate, explicitly optional **ONLINE REVERSE GEOCODING** action that sends numeric latitude/longitude to an authorised reverse-capable provider, with source/provider error handling, attribution and licensing compliance. Preserve existing forward place-name search independently. No paid Google API dependency.
+5. Show resulting facts in the GEOGRAPHIC LOCATION UI, with COPY COORDINATES, optional RESEARCH LOCATION ONLINE and ADD AS WAYPOINT using original clicked coordinates unless the user explicitly chooses otherwise.
+6. Remove the irrelevant CRONKITE planned-service message; preserve CRONKITE/SURVEYOR/CHEKOV as independent optional systems and do not make 4nR-AI a requirement.
+7. Report no-match or missing-coverage states clearly; visual labels rendered by a map service are not proof that those records are available to the local search index.
+
+**Regression reference:** WGS84 **51.849612° N, 12.219694° E**, identified by the user's separate external geographic search as **Dessau-Roßlau, Saxony-Anhalt, Germany**, near Ziebigk / Georgengarten. Treat this as an expected verification case, not a hardcoded result. Also test a riverfront/wharf and a location outside available offline coverage.
+
+This clarification adds details to F10 without deleting or weakening any earlier approved SCOPE requirement. See full implementation and executable acceptance details in Batch 007 Section 13.1.
+
 ## F11 — RETAINED PREVIOUS SCOPE
 
 1. **MARINE CHARTS:** Required independent ON/OFF display, default OFF, real georeferenced charts and coverage/attribution where available. Do not conflate parsing with display. Automated vessel-specific clearance is not a current-beta dependency.
